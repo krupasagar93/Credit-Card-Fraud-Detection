@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Card Fraud Detection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            max-width: 850px;
+            margin: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #1e293b;
+            text-align: center;
+        }
+
+        p {
+            color: #64748b;
+            text-align: center;
+        }
+
+        h3 {
+            color: #334155;
+            margin-top: 25px;
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .fraud {
+            background: #fee2e2;
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .genuine {
+            background: #dcfce7;
+            color: #15803d;
+            font-weight: bold;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .input-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Credit Card Fraud Detection</h1>
+
+    <p>Machine Learning Based Fraud Detection System</p>
+
+    <form method="POST">
+
+        <h3>Transaction Details</h3>
+
+        <div class="input-grid">
+
+            <input
+                type="number"
+                name="Time"
+                placeholder="Transaction Time"
+                step="any"
+                required
+            >
+
+            <input
+                type="number"
+                name="Amount"
+                placeholder="Transaction Amount"
+                min="0"
+                step="any"
+                required
+            >
+
+        </div>
+
+        <h3>PCA Features (V1 - V28)</h3>
+
+        <div class="input-grid">
+
+            {% for i in range(1, 29) %}
+
+                <input
+                    type="number"
+                    name="V{{ i }}"
+                    placeholder="Enter V{{ i }}"
+                    value="0"
+                    step="any"
+                    required
+                >
+
+            {% endfor %}
+
+        </div>
+
+        <button type="submit">
+            Predict Transaction
+        </button>
+
+    </form>
+
+    {% if prediction is not none %}
+
+        {% if prediction == 1 %}
+
+            <div class="result fraud">
+
+                <h2>Fraudulent Transaction Detected!</h2>
+
+                <p>Warning: This transaction is classified as fraud.</p>
+
+            </div>
+
+        {% else %}
+
+            <div class="result genuine">
+
+                <h2>Genuine Transaction</h2>
+
+                <p>This transaction is classified as legitimate.</p>
+
+            </div>
+
+        {% endif %}
+
+        <div class="result">
+
+            <h3>Fraud Probability</h3>
+
+            <h2>{{ "%.2f"|format(probability) }}%</h2>
+
+        </div>
+
+    {% endif %}
+
+    <div class="footer">
+        Credit Card Fraud Detection | Machine Learning Project
+    </div>
+
+</div>
+
+</body>
+</html>
